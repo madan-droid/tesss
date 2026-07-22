@@ -1,0 +1,264 @@
+/* Reset & Universal Box Sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background-color: #44444E;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+/* Header & Navigation */
+header.navbar-container {
+  background-color: #37353E;
+  width: 100%;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 9999;
+}
+
+header.navbar-container .logo img {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+}
+
+header.navbar-container .nav-list ul {
+  padding-left: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+header.navbar-container .nav-list li {
+  list-style-type: none;
+}
+
+header.navbar-container .nav-list li a {
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffffff;
+  transition: all 0.2s ease-in-out;
+}
+
+header.navbar-container .nav-list li:hover a {
+  background-color: #425c77;
+  color: white;
+}
+
+/* Main Content Area */
+main {
+  flex: 1; 
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto; /* Perbaikan: Bikin posisi main di tengah */
+  padding: 2rem;
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+main .content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+}
+
+.card {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  padding: 20px;
+  width: 100%; /* Perbaikan: Dibuat responsif fleksibel (bukan fixed 800px) */
+  max-width: 800px; 
+  background-color: #ffffff;
+}
+
+main .content .content-description {
+  width: 100%;
+}
+
+main .content .content-description .title {
+  margin-block: 0.5rem 1rem;
+  font-size: 2rem;
+}
+
+main .content .content-description p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+main .content .content-description button {
+  padding: 0.8rem 2.5rem;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  margin-block-start: 1rem;
+  background-color: #2d3e50;
+  font-family: 'Quicksand', sans-serif;
+  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  transition: all 0.15s ease-in;
+}
+
+main .content .content-description button:hover {
+  border: 3px solid #2d3e50;
+  background-color: transparent;
+  color: #2d3e50;
+}
+
+main .content .content-image {
+  width: 100%;
+  display: flex;
+}
+
+main .content .content-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Aside / Sidebar */
+main aside {
+  width: 320px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  padding: 20px;
+  background-color: #312f36;
+  color: white;
+  flex-shrink: 0;
+}
+
+main aside .content-image {
+  position: sticky;
+  top: 100px; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+main aside .content-image img {
+  width: 100%;
+  max-width: 220px; 
+  height: auto;
+  display: block;
+}
+
+/* Footer */
+footer {
+  width: 100%;
+  background-color: #282c3f;
+}
+
+footer .social-media ul {
+  padding: 1.5rem 1rem;
+  margin: 0;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+footer .social-media li {
+  list-style-type: none;
+}
+
+footer .social-media li a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.3rem;
+  transition: all 0.1s ease-in-out; 
+}
+
+footer .social-media li a:hover {
+  color: #89b0d9;
+}
+
+/* ==========================================
+   MEDIA QUERIES (RESPONSIF TABLET & HP)
+   ========================================== */
+
+/* Tablet (Layar <= 992px) */
+@media screen and (max-width: 992px) {
+  main {
+    flex-direction: column; /* Menyusun konten utama dan aside secara vertikal */
+    padding: 1.5rem;
+  }
+
+  main aside {
+    width: 100%; /* Aside melebar penuh di bawah konten utama */
+  }
+
+  main aside .content-image {
+    position: static; /* Menghapus sticky di tablet agar tidak terpotong */
+  }
+}
+
+/* HP / Mobile (Layar <= 600px) */
+@media screen and (max-width: 600px) {
+  header.navbar-container {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  header.navbar-container .logo img {
+    width: 160px; /* Logo diperkecil untuk HP */
+  }
+
+  header.navbar-container .nav-list ul {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  header.navbar-container .nav-list li a {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  main .content .content-description .title {
+    font-size: 1.5rem; /* Ukuran judul disesuaikan agar tidak terlalu besar */
+  }
+
+  main .content .content-description p {
+    font-size: 1rem;
+  }
+
+  main .content .content-description button {
+    width: 100%; /* Tombol dibuat full width di HP */
+    text-align: center;
+  }
+
+  footer .social-media ul {
+    gap: 1.2rem;
+  }
+}
